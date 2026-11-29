@@ -1,0 +1,56 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Bewakoof | Online Shopping for Men and Women{% endblock %}
+{% block content %}
+<section class="shop-for">
+    <div class="container">
+        <p class="shop-brand"><img src="{% static 'website/img/logo.png' %}" alt="Bewakoof"></p>
+        <h1>SHOP FOR</h1>
+        <div class="shop-cards">
+            <a class="shop-card" href="{% url 'products' %}?gender=Men">
+                <span class="shop-photo">
+                    <span class="shop-emoji">👨</span>
+                    <img src="{% static 'website/img/men.jpg' %}" alt="Shop for Men" onerror="this.style.display='none'">
+                </span>
+                <span class="shop-label">MEN</span>
+            </a>
+            <a class="shop-card" href="{% url 'products' %}?gender=Women">
+                <span class="shop-photo">
+                    <span class="shop-emoji">👩</span>
+                    <img src="{% static 'website/img/women.jpg' %}" alt="Shop for Women" onerror="this.style.display='none'">
+                </span>
+                <span class="shop-label">WOMEN</span>
+            </a>
+        </div>
+        <p class="shop-tagline">Homegrown &amp; Proud Since 2012</p>
+    </div>
+    <img class="shop-chars" src="{% static 'website/img/characters.png' %}" alt="" onerror="this.style.display='none'">
+</section>
+
+<section class="stats">
+    <div class="container">
+        <span><strong>10 Crores+</strong> Products Sold</span>
+        <span><strong>2 Crores+</strong> Customers Bought</span>
+    </div>
+</section>
+
+<section class="container section">
+    <h2>Popular Categories</h2>
+    <div class="grid grid-4">
+        <a class="card category" href="{% url 'products' %}?q=T-Shirts">👕 T-Shirts</a>
+        <a class="card category" href="{% url 'products' %}?q=Hoodies">🧥 Hoodies</a>
+        <a class="card category" href="{% url 'products' %}?q=Joggers">👖 Joggers</a>
+        <a class="card category" href="{% url 'products' %}?gender=Accessories">🎒 Accessories</a>
+    </div>
+</section>
+
+<section class="container section">
+    <h2>Trending now</h2>
+    <div class="grid grid-3">
+        {% for product in featured %}
+        {% include "website/product_card.html" %}
+        {% endfor %}
+    </div>
+    <p><a class="button" href="{% url 'products' %}">View all products</a></p>
+</section>
+{% endblock %}

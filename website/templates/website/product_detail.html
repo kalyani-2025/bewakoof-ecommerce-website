@@ -1,0 +1,21 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} | Bewakoof{% endblock %}
+{% block content %}
+<section class="container section">
+    <p class="muted"><a href="{% url 'home' %}">Home</a> &rsaquo; <a href="{% url 'products' %}?gender={{ product.gender }}">{{ product.gender }}</a> &rsaquo; {{ product.name }}</p>
+    <div class="detail">
+        <div class="product-img big"><span class="emoji big">{{ product.emoji }}</span><img src="{% static product.image %}" alt="{{ product.name }}" onerror="this.style.display='none'"></div>
+        <div>
+            <p class="muted">Bewakoof® · ★ {{ product.rating }}</p>
+            <h1>{{ product.name }}</h1>
+            {% if product.fit %}<span class="badge">{{ product.fit }}</span>{% endif %}
+            <p>{{ product.description }}</p>
+            <p class="price">{{ product.price_text }} <s class="muted">{{ product.mrp_text }}</s> <span class="off">{{ product.off }}% off</span></p>
+            {% if product.offer %}<p class="offer">{{ product.offer }}</p>{% endif %}
+            <p class="muted">Inclusive of all taxes · 100% secure payments | Free return and exchange</p>
+            <a class="button" href="{% url 'products' %}">Back to all products</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% load static %}
+<a class="card product-card" href="{% url 'product_detail' product.id %}">
+    <div class="product-img"><span class="emoji">{{ product.emoji }}</span><img src="{% static product.image %}" alt="{{ product.name }}" onerror="this.style.display='none'"></div>
+    {% if product.fit %}<span class="badge">{{ product.fit }}</span>{% endif %}
+    <p class="muted">Bewakoof® · ★ {{ product.rating }}</p>
+    <h3>{{ product.name }}</h3>
+    <p><strong>{{ product.price_text }}</strong> <s class="muted">{{ product.mrp_text }}</s> <span class="off">{{ product.off }}% off</span></p>
+    {% if product.offer %}<p class="offer">{{ product.offer }}</p>{% endif %}
+</a>

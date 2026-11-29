@@ -1,0 +1,14 @@
+<a class="product-card" href="{% url 'product_detail' product.id %}">
+    <div class="product-img" style="background: {{ product.color }};">
+        <span class="badge">{{ product.fit }}</span>
+        <span class="emoji">{{ product.emoji }}</span>
+    </div>
+    <p class="product-name">{{ product.name }}</p>
+    <p class="price">
+        <strong>&#8377;{{ product.price }}</strong>
+        {% if product.mrp %}
+        <s>&#8377;{{ product.mrp }}</s>
+        <span class="off">{{ product.discount }}% OFF</span>
+        {% endif %}
+    </p>
+</a>

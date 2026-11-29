@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bewakoof{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-left">
+                <a href="{% url 'products' %}">Offers</a>
+                <a href="{% url 'products' %}">Fanbook</a>
+                <a href="#">Download App</a>
+                <a href="#">Find a store near me</a>
+            </div>
+            <div class="top-right">
+                <a href="#">Contact Us</a>
+                <a href="#">Track Order</a>
+            </div>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="{% url 'home' %}"><img src="{% static 'website/img/logo.png' %}" alt="Bewakoof"></a>
+            <nav class="nav">
+                <a class="nav-item {% if gender == 'Men' %}active{% endif %}" href="{% url 'products' %}?gender=Men">MEN</a>
+                <a class="nav-item {% if gender == 'Women' %}active{% endif %}" href="{% url 'products' %}?gender=Women">WOMEN</a>
+                <a class="nav-item {% if gender == 'Accessories' %}active{% endif %}" href="{% url 'products' %}?gender=Accessories">ACCESSORIES</a>
+            </nav>
+            <form class="header-search" action="{% url 'products' %}" method="get">
+                <input type="text" name="q" placeholder="Search by products" aria-label="Search by products">
+            </form>
+            <div class="auth-links">
+                <a href="{% url 'login' %}">LOGIN</a>
+                <a class="nav-button" href="{% url 'signup' %}">SIGN UP</a>
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="footer-logo" href="{% url 'home' %}" aria-label="Bewakoof"><span style="-webkit-mask-image:url({% static 'website/img/logo.png' %});mask-image:url({% static 'website/img/logo.png' %})"></span></a>
+
+            <div class="footer-top">
+                <div>
+                    <h3>Customer Service</h3>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Track Order</a>
+                    <a href="#">Return Order</a>
+                    <a href="#">Cancel Order</a>
+                    <p class="perk">🚚 15 Days Return Policy*</p>
+                    <p class="perk">💵 Cash On Delivery*</p>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Terms &amp; Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">We are Hiring</a>
+                    <h3 class="gap">Download The App</h3>
+                    <span class="store-badge">▶ GET IT ON Google Play</span>
+                    <span class="store-badge"> Download on the App Store</span>
+                </div>
+                <div>
+                    <h3>Connect With Us</h3>
+                    <p class="social">4.7M People like this</p>
+                    <p class="social">1M People like this</p>
+                    <h3 class="gap">100% Secure Payment</h3>
+                    <div class="pay-row">
+                        <span>GPay</span><span>Paytm</span><span>PhonePe</span><span>VISA</span><span>RuPay</span><span>Mastercard</span>
+                    </div>
+                </div>
+                <div>
+                    <h3>Keep Up To Date</h3>
+                    <form class="subscribe" onsubmit="return false;">
+                        <input type="email" placeholder="Enter Email Id:" aria-label="Email">
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div>
+                    <h4>Men's Clothing</h4>
+                    <a href="{% url 'products' %}?gender=Men">Top Wear</a>
+                    <a href="{% url 'products' %}?gender=Men&sort=new">Men's New Arrivals</a>
+                    <a href="{% url 'products' %}?gender=Men&q=T-Shirts">Men's T-Shirts</a>
+                    <a href="{% url 'products' %}?gender=Men&q=Hoodies">Men's Hoodies &amp; Sweatshirts</a>
+                    <a href="{% url 'products' %}?gender=Men&q=Oversized">Oversized T-Shirts for Men</a>
+                    <a href="{% url 'products' %}?gender=Men&q=Polo">Men's Polo T-Shirts</a>
+                    <a href="{% url 'products' %}?gender=Men&q=Joggers">Men's Joggers</a>
+                    <a href="{% url 'products' %}?gender=Men&q=Jeans">Men's Jeans</a>
+                </div>
+                <div>
+                    <h4>Women's Clothing</h4>
+                    <a href="{% url 'products' %}?gender=Women">Women's Top Wear</a>
+                    <a href="{% url 'products' %}?gender=Women&sort=new">Women's New Arrivals</a>
+                    <a href="{% url 'products' %}?gender=Women&q=T-Shirts">Women's T-Shirts</a>
+                    <a href="{% url 'products' %}?gender=Women&q=Hoodies">Women's Hoodies &amp; Sweatshirts</a>
+                    <a href="{% url 'products' %}?gender=Women&q=Jeans">Women's Jeans</a>
+                </div>
+                <div>
+                    <h4>Mobile Covers</h4>
+                    <a href="{% url 'products' %}?q=Mobile">Apple</a>
+                    <a href="{% url 'products' %}?q=Mobile">Samsung</a>
+                    <a href="{% url 'products' %}?q=Mobile">Realme</a>
+                    <a href="{% url 'products' %}?q=Mobile">Xiaomi</a>
+                    <a href="{% url 'products' %}?q=Mobile">Oneplus</a>
+                </div>
+                <div class="teal-links">
+                    <a href="{% url 'products' %}">FANBOOK</a>
+                    <a href="{% url 'products' %}">OFFERS</a>
+                    <a href="{% url 'home' %}">SITEMAP</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">Copyright © 2026 Bewakoof. All rights reserved.</p>
+    </footer>
+</body>
+</html>

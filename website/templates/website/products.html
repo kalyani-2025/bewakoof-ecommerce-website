@@ -1,0 +1,29 @@
+{% extends "website/base.html" %}
+{% block title %}{{ title }} | Bewakoof{% endblock %}
+{% block content %}
+<section class="container section">
+    <p class="muted"><a href="{% url 'home' %}">Home</a> &rsaquo; {{ title }}</p>
+    <h1>{{ title }}</h1>
+    <form class="sort-form" action="{% url 'products' %}" method="get">
+        <span class="muted">{{ products|length }} Product{{ products|length|pluralize }}</span>
+        <input type="hidden" name="gender" value="{{ gender }}">
+        <input type="hidden" name="q" value="{{ query }}">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+            <option value="popularity" {% if sort == 'popularity' %}selected{% endif %}>Popularity</option>
+            <option value="new" {% if sort == 'new' %}selected{% endif %}>New Arrival</option>
+            <option value="high" {% if sort == 'high' %}selected{% endif %}>Price: High to Low</option>
+            <option value="low" {% if sort == 'low' %}selected{% endif %}>Price: Low to High</option>
+        </select>
+        <button class="button" type="submit">Apply</button>
+    </form>
+
+    <div class="grid grid-3">
+        {% for product in products %}
+        {% include "website/product_card.html" %}
+        {% empty %}
+        <p>No products found. <a href="{% url 'products' %}">Show all products</a></p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
