@@ -216,3 +216,10 @@ https://github.com/kalyani-2025/bewakoof-ecommerce-website
 
 This project is developed for academic and educational purposes. It is inspired by Bewakoof.com and is not affiliated with, sponsored by or officially associated with Bewakoof. the design and shopping experience of Bewakoof.com. It is not an official Bewakoof product and is not affiliated with the brand.
 
+
+
+## Project Demonstration Video
+
+[Watch the Bewakoof Website Demo](https://drive.google.com/file/d/1_4qZpb_d-RneoRys5E1Sgu7VIQ_DPQcq/view?usp=sharing)
+
+The video demonstrates the website navigation, including the Home, Products, Product Details, Login and Sign Up pages.
